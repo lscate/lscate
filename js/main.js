@@ -3,7 +3,7 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const COUNTER_ID = 111456931;
+  const COUNTER_ID = 110361985;
 
   function goal(name) {
     if (typeof window.ym === 'function') {
