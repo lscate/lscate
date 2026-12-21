@@ -334,6 +334,8 @@
   chatClose?.addEventListener('click', closeChat);
   /* Existing and new Yandex Metrika goals */
   $$('.js-goal-phone').forEach(a => a.addEventListener('click', () => goal('click_phone')));
+  $$('.ls-contact-actions a[href^="mailto:"]').forEach(a =>
+    a.addEventListener('click', () => goal('click_email')));
   $$('.js-goal-whatsapp').forEach(a => a.addEventListener('click', () => goal('click_whatsapp')));
   $$('.js-goal-telegram').forEach(a => a.addEventListener('click', () => goal('click_telegram')));
   $$('.js-goal-tasting').forEach(a => a.addEventListener('click', () => goal('click_tasting')));
