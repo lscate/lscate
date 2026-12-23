@@ -62,6 +62,18 @@
 #ls-catering-site #portfolioGallery .ls-gallery-item img.is-loaded{opacity:1;filter:brightness(1.015) contrast(1.025) saturate(.94) sepia(.06)!important;transform:none!important}
 @media(max-width:699px){#ls-catering-site #portfolioGallery{--ls-gallery-gap:8px}#ls-catering-site #portfolioGallery .ls-gallery-item{width:100%!important}#ls-catering-site #portfolioGallery .ls-gallery-item+.ls-gallery-item{margin-top:var(--ls-gallery-gap)!important}}
 </style>
+<style id="ls-contact-field-alignment-css">
+/* Keep the phone hint from stretching the adjacent name label and input. */
+#mainForm > .ls-form-fields > label,
+#modalForm > .ls-form-fields > label {
+  min-width:0; align-content:start; grid-template-rows:auto 56px; grid-auto-rows:auto;
+}
+#mainForm > .ls-form-fields > label > input,
+#modalForm > .ls-form-fields > label > input {
+  width:100%; min-width:0; height:56px; min-height:56px; box-sizing:border-box;
+  -webkit-appearance:none; appearance:none;
+}
+</style>
 </head>
 <body>
 <div aria-hidden="true" class="ls-scroll-progress"><span></span></div>
