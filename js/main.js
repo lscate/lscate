@@ -440,13 +440,15 @@
         item.style.left = '';
         item.style.top = '';
         item.style.width = '';
+        item.style.height = '';
       });
       return;
     }
 
     const galleryWidth = gallery.clientWidth;
     const columns = window.innerWidth >= 1200 ? 2 : 2;
-    const colWidth = galleryWidth / columns;
+    const gap = Math.max(0, parseFloat(getComputedStyle(gallery).getPropertyValue('--ls-gallery-gap')) || 0);
+    const colWidth = (galleryWidth - (columns - 1) * gap) / columns;
     const heights = new Array(columns).fill(0);
 
     items.forEach(item => {
@@ -461,13 +463,13 @@
         if (heights[i] < heights[col]) col = i;
       }
 
-      item.style.left = (col * colWidth) + 'px';
+      item.style.left = (col * (colWidth + gap)) + 'px';
       item.style.top = heights[col] + 'px';
       item.style.height = itemHeight + 'px';
-      heights[col] += itemHeight;
+      heights[col] += itemHeight + gap;
     });
 
-    gallery.style.height = Math.max(...heights) + 'px';
+    gallery.style.height = (Math.max(...heights) - gap) + 'px';
   };
 
   const relayout = () => requestAnimationFrame(layout);
